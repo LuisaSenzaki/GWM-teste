@@ -1,46 +1,35 @@
-/* Remove margens e ocupa a tela toda */
 html, body {
   height: 100%;
   margin: 0;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
   overflow: hidden;
   background: #000;
 }
 
-/* Container ocupa 100% da tela */
-.video-container {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-}
-
-/* Vídeo de fundo */
 .video-container iframe {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 177.78vh;   /* mantém 16:9 */
+  width: 177.78vh; 
   height: 100vh;
-  object-fit: cover;
-  z-index: 1;
-  pointer-events: none;
-}
-@media (min-aspect-ratio: 16/9) {
-  .video-container iframe {
-    width: 100vw;
-    height: 56.25vw;
-  }
+  min-width: 100%;
+  min-height: 100%;
+  border: 0;
 }
 
-/* Cockpit fixo na frente do vídeo */
-.cockpit {
+.overlay-image {
   position: absolute;
-  bottom: 0;            /* gruda na parte inferior da tela */
-  left: 50%;            /* centraliza horizontalmente */
-  transform: translateX(-50%);
-  width: 100vw;         /* ocupa toda a largura da tela */
-  max-width: 1400px;    /* evita distorção em telas grandes */
-  height: auto;         /* mantém proporção */
-  z-index: 2;           /* fica sobre o vídeo */
-  pointer-events: none; /* não bloqueia cliques do vídeo */
+  inset: 0;              
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      
+  z-index: 5;
+  pointer-events: none;
+  bottom: 0;          
 }
